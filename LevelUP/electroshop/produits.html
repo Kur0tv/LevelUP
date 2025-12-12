@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LevelUP — Produits</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>LevelUP</div>
+      </a>
+      <nav class="links">
+        <a class="link" href="index.html">Accueil</a>
+        <a class="link" href="produits.html">Produits</a>
+        <a class="pill" href="panier.html">🛒 <b id="cartCount">0</b> <span style="color:var(--muted)">articles</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 18px 0 30px;">
+    <div class="panel" style="padding:14px; margin-bottom:14px;">
+      <div class="grid" style="align-items:center;">
+        <div style="grid-column: span 6;">
+          <div class="pill" style="gap:10px;">
+            🔎 <input id="q" placeholder="Rechercher : PS5, iPhone, Mac…" />
+          </div>
+        </div>
+        <div style="grid-column: span 3;">
+          <select id="category">
+            <option value="all">Toutes catégories</option>
+            <option value="console">Consoles</option>
+            <option value="phone">Téléphones</option>
+            <option value="laptop">Ordinateurs</option>
+          </select>
+        </div>
+        <div style="grid-column: span 3;">
+          <select id="sort">
+            <option value="popular">Trier : Populaires</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="name-asc">Nom A → Z</option>
+          </select>
+        </div>
+        <div style="grid-column: span 12; display:flex; justify-content:flex-end;">
+          <button class="btn" id="clearFilters">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div class="notice" style="margin-top:14px;">
+      Tu veux des vraies images ? Ajoute un champ <b>image</b> dans <code>assets/data.js</code> et remplace le bloc “.img”.
+    </div>
+  </main>
+
+  <footer class="container footer">
+    © <span id="year"></span> LevelUP
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LevelUP — Panier</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>LevelUP</div>
+      </a>
+      <nav class="links">
+        <a class="link" href="index.html">Accueil</a>
+        <a class="link" href="produits.html">Produits</a>
+        <a class="pill" href="panier.html">🛒 <b id="cartCount">0</b> <span style="color:var(--muted)">articles</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 18px 0 30px;">
+    <div class="layout">
+      <section class="panel">
+        <div class="panelHeader">
+          <h2>Ton panier</h2>
+          <button class="btn danger" id="clearCart">Vider</button>
+        </div>
+        <div class="cart" id="cartList"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="panelHeader"><h2>Checkout (démo)</h2></div>
+
+        <div style="padding:14px; display:grid; gap:10px;">
+          <input id="name" placeholder="Nom complet" />
+          <input id="email" type="email" placeholder="Email" />
+          <textarea id="address" rows="3" placeholder="Adresse de livraison"></textarea>
+        </div>
+
+        <div class="totals">
+          <div class="row"><span>Sous-total</span><b id="subtotal">0 €</b></div>
+          <div class="row"><span>Remise</span><b id="discount">0 €</b></div>
+          <div class="row"><span>Livraison</span><b id="shipping">0 €</b></div>
+          <div class="row" style="font-size:15px;"><span>Total</span><b id="total">0 €</b></div>
+        </div>
+
+        <div style="padding:14px; display:grid; gap:10px;">
+          <button class="btn primary" id="placeOrder">Passer la commande</button>
+          <div id="orderMsg" style="color:var(--muted); font-size:13px;"></div>
+          <div class="notice">Paiement réel à ajouter (Stripe/PayPal).</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    © <span id="year"></span> LevelUP
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

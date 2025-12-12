@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LevelUP — PS5, iPhone, Mac</title>
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --card:#121625;
+      --muted:#98a2b3;
+      --text:#e6e8ee;
+      --accent:#6d5efc;
+      --accent2:#22c55e;
+      --danger:#ef4444;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(109,94,252,.28), transparent 55%),
+                  radial-gradient(900px 600px at 90% 0%, rgba(34,197,94,.18), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1100px, 92vw); margin:0 auto; }
+    header{
+      position: sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,13,18,.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 16px 0;
+      gap:12px;
+    }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), #2dd4bf);
+      box-shadow: 0 12px 30px rgba(109,94,252,.25);
+    }
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+    }
+    .search{
+      flex:1;
+      max-width: 520px;
+      display:flex; gap:10px; align-items:center;
+    }
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{ color: rgba(230,232,238,.55); }
+    select{ cursor:pointer; }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: .15s transform, .15s background;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.08); }
+    .btn.primary{
+      border: 1px solid rgba(109,94,252,.45);
+      background: linear-gradient(135deg, rgba(109,94,252,.9), rgba(45,212,191,.65));
+      box-shadow: 0 14px 35px rgba(109,94,252,.22);
+    }
+    .btn.success{
+      border: 1px solid rgba(34,197,94,.45);
+      background: rgba(34,197,94,.16);
+    }
+    .btn.danger{
+      border: 1px solid rgba(239,68,68,.45);
+      background: rgba(239,68,68,.14);
+    }
+    .hero{
+      padding: 26px 0 6px;
+    }
+    .heroCard{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:center;
+    }
+    .hero h1{ margin:0 0 8px; font-size: clamp(24px, 3.2vw, 40px); line-height:1.05; }
+    .hero p{ margin:0; color: var(--muted); }
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .badge{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: rgba(230,232,238,.9);
+      font-size: 13px;
+    }
+    .sideBox{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding: 14px;
+      display:grid;
+      gap:10px;
+    }
+    .miniRow{ display:flex; justify-content:space-between; gap:10px; color: var(--muted); font-size: 14px; }
+    .miniRow b{ color: var(--text); font-weight:700; }
+    main{ padding: 18px 0 32px; }
+    .controls{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center;
+      margin: 14px 0 12px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 4;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,.28);
+      display:flex; flex-direction:column;
+      min-height: 320px;
+    }
+    .img{
+      height: 140px;
+      background:
+        radial-gradient(140px 90px at 20% 30%, rgba(109,94,252,.35), transparent 60%),
+        radial-gradient(120px 90px at 75% 35%, rgba(34,197,94,.22), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .chip{
+      position:absolute; top:12px; left:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--border);
+      background: rgba(11,13,18,.55);
+    }
+    .content{ padding: 14px; display:grid; gap:10px; }
+    .title{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .title h3{ margin:0; font-size: 16px; }
+    .price{ font-weight:800; }
+    .desc{ margin:0; color: var(--muted); font-size: 13.5px; line-height:1.35; }
+    .specs{ display:flex; flex-wrap:wrap; gap:8px; }
+    .spec{
+      font-size:12px; color: rgba(230,232,238,.92);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      padding:7px 9px; border-radius:999px;
+    }
+    .actions{ display:flex; gap:10px; margin-top:6px; }
+    .actions .btn{ flex:1; }
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: 16px;
+      align-items:start;
+      margin-top: 14px;
+    }
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: sticky; top: 86px;
+    }
+    .panelHeader{
+      padding: 14px;
+      border-bottom:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .panelHeader h2{ margin:0; font-size: 16px; }
+    .cart{
+      padding: 12px 14px;
+      display:grid; gap:10px;
+      max-height: 340px;
+      overflow:auto;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      padding: 10px;
+      border-radius: 14px;
+    }
+    .item small{ color: var(--muted); display:block; margin-top:3px; }
+    .qty{
+      display:flex; gap:6px; align-items:center; justify-content:flex-end;
+    }
+    .qty span{ min-width: 22px; text-align:center; font-weight:700; }
+    .totals{
+      border-top:1px solid var(--border);
+      padding: 12px 14px;
+      display:grid; gap:8px;
+    }
+    .row{ display:flex; justify-content:space-between; gap:10px; color: var(--muted); }
+    .row b{ color: var(--text); }
+    .checkout{
+      padding: 14px;
+      border-top:1px solid var(--border);
+      display:grid; gap:10px;
+    }
+    footer{ padding: 18px 0 30px; color: var(--muted); font-size: 13px; }
+    .notice{
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.02);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    @media (max-width: 980px){
+      .heroCard{ grid-template-columns: 1fr; }
+      .layout{ grid-template-columns: 1fr; }
+      .panel{ position: relative; top:auto; }
+      .card{ grid-column: span 6; }
+    }
+    @media (max-width: 620px){
+      .nav{ flex-wrap:wrap; }
+      .search{ max-width: 100%; }
+      .card{ grid-column: span 12; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          LevelUP
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">Vente d’appareils électroniques</div>
+        </div>
+      </div>
+
+      <div class="pill search">
+        <span aria-hidden="true">🔎</span>
+        <input id="q" type="search" placeholder="Rechercher : PS5, iPhone, Mac…" />
+      </div>
+
+      <div class="pill" style="gap:8px;">
+        <span aria-hidden="true">🛒</span>
+        <b id="cartCount">0</b>
+        <span style="color:var(--muted);">articles</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container heroCard">
+      <div>
+        <h1>Achète ta <span style="color:rgba(109,94,252,.95)">PS5</span>, ton <span style="color:rgba(34,197,94,.95)">iPhone</span> ou ton <span style="color:#eab308">Mac</span> en quelques clics.</h1>
+        <p>Catalogue simple, panier, total, et un faux checkout (formulaire) pour te servir de base.</p>
+        <div class="badges">
+          <div class="badge">Paiement à ajouter (Stripe/PayPal)</div>
+          <div class="badge">Livraison : à configurer</div>
+          <div class="badge">Responsive : mobile OK</div>
+        </div>
+      </div>
+      <div class="sideBox">
+        <div class="miniRow"><span>Promo du moment</span><b>-5% dès 2 articles</b></div>
+        <div class="miniRow"><span>Support</span><b>24/7 (à toi de définir)</b></div>
+        <div class="miniRow"><span>Retours</span><b>14 jours (exemple)</b></div>
+        <button class="btn primary" onclick="document.getElementById('q').focus()">Rechercher un produit</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="controls">
+      <select id="category">
+        <option value="all">Toutes catégories</option>
+        <option value="console">Consoles</option>
+        <option value="phone">Téléphones</option>
+        <option value="laptop">Ordinateurs</option>
+      </select>
+
+      <select id="sort">
+        <option value="popular">Trier : Populaires</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="name-asc">Nom A → Z</option>
+      </select>
+
+      <button class="btn" id="clearFilters">Réinitialiser</button>
+    </div>
+
+    <div class="layout">
+      <section>
+        <div class="grid" id="productGrid"></div>
+
+        <div class="notice" style="margin-top:14px;">
+          <b>Pour mettre tes vraies images :</b> remplace les “blocs” en haut des cartes par des images (ou ajoute un champ <code>image</code> dans les produits).
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Panier">
+        <div class="panelHeader">
+          <h2>Panier</h2>
+          <button class="btn danger" id="clearCart">Vider</button>
+        </div>
+
+        <div class="cart" id="cartList">
+          <div style="color:var(--muted);">Ton panier est vide.</div>
+        </div>
+
+        <div class="totals">
+          <div class="row"><span>Sous-total</span><b id="subtotal">0 €</b></div>
+          <div class="row"><span>Remise</span><b id="discount">0 €</b></div>
+          <div class="row"><span>Livraison</span><b id="shipping">0 €</b></div>
+          <div class="row" style="font-size:15px;"><span>Total</span><b id="total">0 €</b></div>
+        </div>
+
+        <div class="checkout">
+          <input id="name" placeholder="Nom complet" />
+          <input id="email" type="email" placeholder="Email" />
+          <textarea id="address" rows="3" placeholder="Adresse de livraison"></textarea>
+          <button class="btn primary" id="placeOrder">Passer la commande</button>
+          <div id="orderMsg" style="color:var(--muted); font-size:13px;"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="container">
+    © <span id="year"></span> ElectroShop — Site démo. (Ajoute ton paiement, tes CGV, et tes infos légales avant de vendre.)
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: "ps5",
+        name: "PlayStation 5 (PS5)",
+        category: "console",
+        price: 549,
+        tag: "Console",
+        desc: "Console nouvelle génération, performances rapides, expérience de jeu fluide.",
+        specs: ["SSD rapide", "4K", "Manette DualSense"]
+      },
+      {
+        id: "iphone16pro",
+        name: "iPhone 16 Pro",
+        category: "phone",
+        price: 1299,
+        tag: "Smartphone",
+        desc: "Téléphone premium : écran Pro, appareil photo avancé, performances haut niveau.",
+        specs: ["Pro Camera", "Écran Pro", "5G"]
+      },
+      {
+        id: "macbook",
+        name: "MacBook (série Pro/Air)",
+        category: "laptop",
+        price: 1599,
+        tag: "Ordinateur",
+        desc: "Portable puissant et léger pour création, travail et études.",
+        specs: ["Autonomie", "Rapide", "Écran haute qualité"]
+      },
+      {
+        id: "dualsense",
+        name: "Manette DualSense",
+        category: "console",
+        price: 79,
+        tag: "Accessoire",
+        desc: "Retour haptique et gâchettes adaptatives pour une immersion maximale.",
+        specs: ["Haptique", "USB-C", "Micro intégré"]
+      },
+      {
+        id: "airpods",
+        name: "Écouteurs (type AirPods Pro)",
+        category: "phone",
+        price: 279,
+        tag: "Audio",
+        desc: "Réduction de bruit, son immersif, idéal au quotidien.",
+        specs: ["ANC", "Mode Transparence", "Boîtier charge"]
+      },
+      {
+        id: "imac",
+        name: "iMac",
+        category: "laptop",
+        price: 1499,
+        tag: "Desktop",
+        desc: "Tout-en-un élégant, parfait pour la maison ou le bureau.",
+        specs: ["Écran 4.5K", "Silencieux", "Caméra HD"]
+      }
+    ];
+
+    const state = {
+      q: "",
+      category: "all",
+      sort: "popular",
+      cart: loadCart()
+    };
+
+    const els = {
+      grid: document.getElementById("productGrid"),
+      q: document.getElementById("q"),
+      category: document.getElementById("category"),
+      sort: document.getElementById("sort"),
+      clearFilters: document.getElementById("clearFilters"),
+      cartList: document.getElementById("cartList"),
+      cartCount: document.getElementById("cartCount"),
+      subtotal: document.getElementById("subtotal"),
+      discount: document.getElementById("discount"),
+      shipping: document.getElementById("shipping"),
+      total: document.getElementById("total"),
+      clearCart: document.getElementById("clearCart"),
+      placeOrder: document.getElementById("placeOrder"),
+      orderMsg: document.getElementById("orderMsg"),
+      year: document.getElementById("year")
+    };
+
+    function euro(n){
+      return new Intl.NumberFormat("fr-FR", { style:"currency", currency:"EUR" }).format(n);
+    }
+
+    function saveCart(){
+      localStorage.setItem("electroshop_cart", JSON.stringify(state.cart));
+    }
+    function loadCart(){
+      try{
+        return JSON.parse(localStorage.getItem("electroshop_cart")) ?? {};
+      }catch{ return {}; }
+    }
+
+    function addToCart(id){
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      saveCart();
+      renderCart();
+    }
+
+    function setQty(id, qty){
+      if(qty <= 0) delete state.cart[id];
+      else state.cart[id] = qty;
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart(){
+      state.cart = {};
+      saveCart();
+      renderCart();
+    }
+
+    function getFilteredProducts(){
+      let list = [...products];
+
+      if(state.category !== "all"){
+        list = list.filter(p => p.category === state.category);
+      }
+
+      const q = state.q.trim().toLowerCase();
+      if(q){
+        list = list.filter(p =>
+          (p.name + " " + p.desc + " " + p.specs.join(" ")).toLowerCase().includes(q)
+        );
+      }
+
+      switch(state.sort){
+        case "price-asc":
+          list.sort((a,b)=>a.price-b.price); break;
+        case "price-desc":
+          list.sort((a,b)=>b.price-a.price); break;
+        case "name-asc":
+          list.sort((a,b)=>a.name.localeCompare(b.name, "fr")); break;
+        default:
+          // "popular" = ordre d'origine
+          break;
+      }
+
+      return list;
+    }
+
+    function renderProducts(){
+      const list = getFilteredProducts();
+      if(list.length === 0){
+        els.grid.innerHTML = `<div class="notice" style="grid-column: span 12;">
+          Aucun produit trouvé. Essaie une autre recherche.
+        </div>`;
+        return;
+      }
+
+      els.grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="img" aria-hidden="true">
+            <div class="chip">${p.tag}</div>
+          </div>
+          <div class="content">
+            <div class="title">
+              <h3>${escapeHtml(p.name)}</h3>
+              <div class="price">${euro(p.price)}</div>
+            </div>
+            <p class="desc">${escapeHtml(p.desc)}</p>
+            <div class="specs">
+              ${p.specs.map(s=>`<span class="spec">${escapeHtml(s)}</span>`).join("")}
+            </div>
+            <div class="actions">
+              <button class="btn primary" onclick="addToCart('${p.id}')">Ajouter au panier</button>
+              <button class="btn" onclick="alert('Produit: ${escapeJs(p.name)}\\nPrix: ${p.price}€')">Détails</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function computeTotals(){
+      const items = Object.entries(state.cart).map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        return p ? { ...p, qty, line: p.price * qty } : null;
+      }).filter(Boolean);
+
+      const subtotal = items.reduce((s,it)=>s+it.line, 0);
+
+      // Remise: -5% si au moins 2 articles (quantités total)
+      const totalQty = items.reduce((s,it)=>s+it.qty, 0);
+      const discount = totalQty >= 2 ? subtotal * 0.05 : 0;
+
+      // Livraison (exemple): gratuite à partir de 1000€, sinon 9€
+      const shipping = (subtotal - discount) >= 1000 ? 0 : (subtotal > 0 ? 9 : 0);
+
+      const total = Math.max(0, subtotal - discount + shipping);
+
+      return { items, subtotal, discount, shipping, total, totalQty };
+    }
+
+    function renderCart(){
+      const { items, subtotal, discount, shipping, total, totalQty } = computeTotals();
+
+      els.cartCount.textContent = String(totalQty);
+
+      if(items.length === 0){
+        els.cartList.innerHTML = `<div style="color:var(--muted);">Ton panier est vide.</div>`;
+      } else {
+        els.cartList.innerHTML = items.map(it => `
+          <div class="item">
+            <div>
+              <b>${escapeHtml(it.name)}</b>
+              <small>${euro(it.price)} × ${it.qty} = ${euro(it.line)}</small>
+            </div>
+            <div class="qty">
+              <button class="btn" onclick="setQty('${it.id}', ${it.qty - 1})">−</button>
+              <span>${it.qty}</span>
+              <button class="btn" onclick="setQty('${it.id}', ${it.qty + 1})">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      els.subtotal.textContent = euro(subtotal);
+      els.discount.textContent = discount ? ("− " + euro(discount)) : euro(0);
+      els.shipping.textContent = shipping ? euro(shipping) : euro(0);
+      els.total.textContent = euro(total);
+    }
+
+    function placeOrder(){
+      const { totalQty, total } = computeTotals();
+      const name = els.name.value.trim();
+      const email = els.email.value.trim();
+      const address = els.address.value.trim();
+
+      if(totalQty === 0){
+        els.orderMsg.textContent = "Ajoute au moins un produit au panier.";
+        return;
+      }
+      if(!name || !email || !address){
+        els.orderMsg.textContent = "Remplis ton nom, email et adresse.";
+        return;
+      }
+      // Démo : ici tu brancheras Stripe/PayPal + backend
+      const orderId = "CMD-" + Math.random().toString(16).slice(2,8).toUpperCase();
+      els.orderMsg.innerHTML = `✅ Commande <b>${orderId}</b> créée (démo) — Total: <b>${euro(total)}</b>.`;
+      clearCart();
+    }
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[c]));
+    }
+    function escapeJs(s){
+      return String(s).replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$/g,"\\$").replace(/"/g,'\\"');
+    }
+
+    // Events
+    els.q.addEventListener("input", (e)=>{ state.q = e.target.value; renderProducts(); });
+    els.category.addEventListener("change", (e)=>{ state.category = e.target.value; renderProducts(); });
+    els.sort.addEventListener("change", (e)=>{ state.sort = e.target.value; renderProducts(); });
+    els.clearFilters.addEventListener("click", ()=>{
+      state.q = ""; state.category = "all"; state.sort = "popular";
+      els.q.value = ""; els.category.value = "all"; els.sort.value = "popular";
+      renderProducts();
+    });
+    els.clearCart.addEventListener("click", clearCart);
+    els.placeOrder.addEventListener("click", placeOrder);
+
+    // Init
+    els.year.textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LevelUP — Accueil</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>LevelUP</div>
+      </a>
+      <nav class="links">
+        <a class="link" href="index.html">Accueil</a>
+        <a class="link" href="produits.html">Produits</a>
+        <a class="pill" href="panier.html">🛒 <b id="cartCount">0</b> <span style="color:var(--muted)">articles</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container heroCard">
+      <div>
+        <h1>Style <span style="color:var(--ps)">PlayStation</span>, finition <span style="color:var(--ap)">Apple</span>.</h1>
+        <p>Un site e-commerce multi-pages (démo) : catalogue, fiche produit, panier, checkout basique.</p>
+        <div class="badges">
+          <div class="badge">Pages réelles (HTML)</div>
+          <div class="badge">Panier localStorage</div>
+          <div class="badge">Design “glass”</div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+          <a class="btn primary" href="produits.html">Voir les produits</a>
+          <a class="btn" href="panier.html">Voir le panier</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHeader">
+          <h2>À propos</h2>
+        </div>
+        <div style="padding:14px; display:grid; gap:10px;">
+          <div style="color:var(--muted)">
+            Cette version est idéale pour commencer. Ensuite, on peut ajouter :
+            paiement Stripe, page “Contact”, CGV, admin produits, base de données…
+          </div>
+          <div class="notice">
+            Pour publier gratuitement: GitHub Pages (site statique).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding: 10px 0 26px;">
+    <div class="grid">
+      <div class="panel" style="grid-column: span 6;">
+        <div class="panelHeader"><h2>Rapide</h2></div>
+        <div style="padding:14px; color:var(--muted);">
+          Ajout au panier instantané, navigation simple, responsive.
+        </div>
+      </div>
+      <div class="panel" style="grid-column: span 6;">
+        <div class="panelHeader"><h2>Évolutif</h2></div>
+        <div style="padding:14px; color:var(--muted);">
+          Facile de brancher un vrai back-end (Node/PHP) + paiements.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    © <span id="year"></span> LevelUP — Démo.
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
